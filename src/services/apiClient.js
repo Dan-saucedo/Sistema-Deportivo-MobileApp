@@ -30,12 +30,16 @@ export const apiFetch = async (endpoint, options = {}) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
+  const hasWriteMethod = ['POST', 'PUT', 'PATCH'].includes(method.toUpperCase());
+  const serializedBody =
+    body !== null ? JSON.stringify(body) : hasWriteMethod ? JSON.stringify({}) : undefined;
+
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
       method,
       headers: requestHeaders,
       signal: controller.signal,
-      ...(body ? { body: JSON.stringify(body) } : {}),
+      ...(serializedBody !== undefined ? { body: serializedBody } : {}),
     });
 
     clearTimeout(timer);
@@ -58,9 +62,27 @@ export const apiFetch = async (endpoint, options = {}) => {
     }
 
     if (!response.ok) {
+      console.log(`[API Error] ${method} ${endpoint} (${response.status}):`, JSON.stringify(data));
+
+      let detail = data.message || data.error || `Error HTTP ${response.status}`;
+      const rawIssues = data.errors || data.issues || data.detalles || data.details;
+
+      if (Array.isArray(rawIssues) && rawIssues.length > 0) {
+        const fields = rawIssues
+          .map((e) => {
+            const path = Array.isArray(e.path) ? e.path.join('.') : e.field || '';
+            const msg = e.msg || e.message || JSON.stringify(e);
+            return path ? `${path}: ${msg}` : msg;
+          })
+          .join(' · ');
+        detail = `${detail}: ${fields}`;
+      } else if (Object.keys(data).length > 1) {
+        detail = `${detail} · ${JSON.stringify(data)}`;
+      }
+
       throw {
         status: response.status,
-        message: data.message || `Error HTTP ${response.status} al procesar la solicitud.`,
+        message: detail,
       };
     }
 
@@ -70,7 +92,7 @@ export const apiFetch = async (endpoint, options = {}) => {
     if (error.name === 'AbortError') {
       throw {
         status: 408,
-        message: 'El servidor tardó demasiado en despertar. Presiona Iniciar sesión nuevamente.',
+        message: 'El servidor tardó demasiado en despertar. Intenta nuevamente.',
       };
     }
     if (error.status) throw error;

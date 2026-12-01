@@ -48,13 +48,19 @@ export default function DashboardScreen() {
       const rawList = Array.isArray(data) ? data : data.items || data.data || [];
 
       const normalized = rawList.map((item) => ({
-        id: item.id ?? item._id,
+        id: 
+        item.id ??
+        item._id ?? 
+        item.id_material ??
+        item.idMaterial ??
+        item.itemId ??
+        item.id_item,
         codigo: item.codigo || 'S/C',
-        nombre: item.nombre || 'Material deportivo',
+        nombre: item.nombre || 'Material Deportivo',
         deporte: item.deporte || 'General',
-        estadoFisico: (item.estadoFisico || item['estado Fisico'] || 'BUENO').toUpperCase(),
+        estadoFisico:(item.estadoFisico || item['estado fisico'] || ['BUENO']).toUpperCase(),
         cantidadTotal: Number(item.cantidadTotal ?? item.disponibles ?? 0),
-        disponibles: Number(item.disponibles ?? 0),
+        disponibles: Number(item.disponibles ?? 0)
       }));
 
       setItems(normalized);
@@ -265,7 +271,7 @@ export default function DashboardScreen() {
       ) : (
         <FlatList
           data={filteredItems}
-          keyExtractor={(item) => String(item.id)}
+          keyExtractor={(item, index) => String(item.id ?? item.codigo ?? index)}
           renderItem={renderItem}
           ListHeaderComponent={renderHeader}
           contentContainerStyle={styles.listContent}
