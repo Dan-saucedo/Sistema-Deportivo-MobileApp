@@ -1,56 +1,68 @@
-# Welcome to your Expo app 👋
+# 📱 Sistema de Gestión Deportiva UTR — Aplicación Móvil (`GestionDeportivaApp`)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil nativa multiplataforma (Android / iOS) desarrollada con **React Native** y **Expo**, diseñada para optimizar el préstamo, seguimiento y devolución de material deportivo dentro de la Universidad Tecnológica El Retoño (UTR).
 
-## Get started
+## 🎯 Propósito del Proyecto
+Facilitar a los **estudiantes** la solicitud rápida de equipamiento deportivo y la generación de pases digitales con código QR, mientras brinda a la **Coordinación Deportiva (Administradores)** una herramienta portátil con escáner QR nativo para recibir material en cancha y gestionar el inventario en tiempo real.
 
-1. Install dependencies
+---
 
+## ✨ Funcionalidades Principales
+
+### 👤 Módulo de Estudiantes (`USER`)
+* **Autenticación Segura:** Inicio de sesión institucional con almacenamiento cifrado de tokens mediante `expo-secure-store`.
+* **Catálogo Deportivo en Tiempo Real:** Visualización de artículos disponibles por disciplina, estado físico (`NUEVO`, `BUENO`, `DESGASTADO`) y stock actualizado.
+* **Solicitud de Préstamos:** Registro ágil indicando cantidad y cancha/actividad a realizar.
+* **Mis Préstamos y Pase QR (Pantalla B3):** Consulta de historial de préstamos activos/devueltos y generación automática de un **Código QR único por folio** (`UTR_LOAN_RETURN`) para agilizar la entrega física.
+
+### 🛡️ Panel de Administración (`ADMIN` — Pantalla B4)
+Dividido en las 3 secciones operativas requeridas:
+1. **Recepción de Material y Escáner QR:**
+   * Escáner de cámara nativa (`expo-camera`) para leer el Pase QR del estudiante o ingreso manual por folio.
+   * Modal de recepción con selector obligatorio de condición física (`BUENO` / `DAÑADO`) e input de observaciones, restaurando automáticamente el stock disponible.
+2. **Alta y Edición de Ítems:**
+   * Gestión completa del inventario deportivo (código interno, nombre, disciplina, estado físico y cantidad total).
+3. **Gestión de Usuarios:**
+   * Directorio con buscador por matrícula, nombre o correo, asignación de roles (`USER` / `ADMIN`) y baja de cuentas.
+
+---
+
+## 🛠️ Stack Tecnológico
+* **Framework:** React Native + Expo SDK
+* **Navegación:** React Navigation / Expo Router
+* **Cámara y Escaneo:** `expo-camera` (soporte nativo QR)
+* **Almacenamiento Seguro:** `expo-secure-store`
+* **Backend & API:** Consumo REST API alojada en Render (`https://proyecto-idgs9-v1.onrender.com`)
+* **Compilación y Distribución:** EAS Build (generación de `.apk` para Android)
+
+---
+
+## 🚀 Instalación y Ejecución Local
+
+1. **Clonar el repositorio e instalar dependencias:**
    ```bash
+   git clone <URL_DEL_REPOSITORIO_MOVIL>
+   cd GestionDeportivaApp
    npm install
    ```
 
-2. Start the app
+2. **Configurar variables de entorno:**
+   Crea un archivo `.env` en la raíz del proyecto con las siguientes claves:
+   ```env
+   EXPO_PUBLIC_API_BASE_URL=https://proyecto-idgs9-v1.onrender.com
+   EXPO_PUBLIC_API_APP_TOKEN=<TU_TOKEN_DE_APLICACION>
+   ```
 
+3. **Ejecutar en modo desarrollo (Expo Go):**
    ```bash
    npx expo start
    ```
+   Escanea el código QR en terminal utilizando **Expo Go** (Android) o la app de **Cámara** (iOS).
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+## 📦 Compilación de APK (EAS Build)
+El proyecto incluye la configuración en `eas.json` bajo el perfil `preview` para generar el instalador Android (`.apk`):
 ```bash
-npm run reset-project
+eas build -p android --profile preview
 ```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
