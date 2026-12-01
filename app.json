@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "4587_APP_GESTION_DEPORTIVA",
-    "slug": "AppGestionDeportiva",
+    "slug": "AppGestionNavegacion",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

@@ -1,0 +1,26 @@
+{
+  "cli": {
+    "version": ">= 12.0.0"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://proyecto-idgs9-v1.onrender.com",
+        "EXPO_PUBLIC_API_APP_TOKEN": "utr-idgs9-equipo-b2-3bd3b5d9af80f95dc5f77574"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://proyecto-idgs9-v1.onrender.com",
+        "EXPO_PUBLIC_API_APP_TOKEN": "utr-idgs9-equipo-b2-3bd3b5d9af80f95dc5f77574"
+      }
+    }
+  }
+}
